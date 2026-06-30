@@ -29,9 +29,16 @@ on:
 permissions:
   contents: read
 
+env:
+  AZURE_BOARDS_PAT: ${{ secrets.AZURE_BOARDS_PAT }}
+  AZURE_BOARDS_ORG: ${{ inputs.organization }}
+  AZURE_BOARDS_PROJECT: ${{ inputs.project }}
+
 tools:
   azure-boards:
     toolsets: [default]
+    auth:
+      pat: ${{ secrets.AZURE_BOARDS_PAT }}
 
 network: defaults
 
@@ -56,6 +63,7 @@ When a work item is closed or moved out of an active iteration, identify all dow
    - `scenario`: Type of impact (closed, cancelled, delayed)
 
 2. Fetch the source work item and validate it exists and matches the scenario.
+3. Use the `AZURE_BOARDS_PAT` secret for authentication with Azure Boards API.
 
 ## Dependency analysis
 
@@ -94,6 +102,10 @@ For every impacted work item:
 
 - If no impacted work items are found, perform no write actions.
 - If the source work item does not exist or doesn't match the scenario, exit gracefully.
+
+## Required secrets
+
+- `AZURE_BOARDS_PAT`: Personal Access Token for Azure DevOps (see README for setup instructions)
 
 ## Additional notes
 
